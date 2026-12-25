@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ring the bell</title>
+<meta name="claude:search" content="An interactive Christmas story told in seven short animated films. Ring a bell in a dark, snowy town, follow its golden light around the Earth to Santa, hold a button to launch the sleigh, then watch the homes and the tree light up and open a gift with a Christmas wish inside. Night scenes in blue snow and warm gold.">
+<meta name="description" content="One little town forgot how to shine. Ring the bell.">
+<meta name="theme-color" content="#0a1530">
+<meta property="og:title" content="Ring the bell">
+<meta property="og:description" content="One little town forgot how to shine.">
+<meta property="og:image" content="preview.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔔</text></svg>">
+<link rel="preload" href="assets/fonts/berkshire-swash-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<main id="stage" data-state="bell">
+  <div id="films" aria-hidden="true"></div>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div id="edges" aria-hidden="true"></div>
+
+  <p id="line" aria-live="polite"></p>
+
+  <button id="bell" class="spot" type="button"><span class="halo" aria-hidden="true"></span><span class="tag"></span></button>
+  <button id="hold" type="button"><span class="fill" aria-hidden="true"></span><span class="tag"></span></button>
+  <button id="gift" class="spot" type="button"><span class="halo" aria-hidden="true"></span><span class="tag"></span></button>
+
+  <section id="card" aria-live="polite">
+    <p id="to"></p>
+    <h1 id="title"></h1>
+    <p id="wish"></p>
+    <p id="from"></p>
+  </section>
+
+  <nav id="controls">
+    <button id="again" type="button">Ring it again</button>
+    <button id="sound" type="button">Mute</button>
+  </nav>
+</main>
+<noscript>Please turn on JavaScript to see the story.</noscript>
+<script src="config.js?v=2"></script>
+<script src="show.js?v=2"></script>
+</body>
+</html>

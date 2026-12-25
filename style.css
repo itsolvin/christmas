@@ -1,0 +1,57 @@
+@font-face{font-family:"Berkshire Swash";src:url(assets/fonts/berkshire-swash-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;src:url(assets/fonts/alegreya-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Alegreya;src:url(assets/fonts/alegreya-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--night:#0a1530;--snow:#eef3ff;--lamp:#ffd48a;--velvet:#8f1220}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--night);color:var(--snow);overflow:hidden}
+body{font:500 clamp(18px,1.45vw,27px)/1.45 Alegreya,Georgia,serif;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;overflow:hidden;overflow:clip;background:var(--night);user-select:none;-webkit-user-select:none}
+#films video,#sparks,#edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#films video{object-fit:cover;opacity:0;transition:opacity .7s linear}
+#films video.on{opacity:1}
+#films.cut video{transition:none}
+/* corners fall away a little, more when the gift is close */
+#edges{background:radial-gradient(ellipse 78% 82% at 50% 50%,transparent 58%,rgb(4 8 22/.55) 100%);opacity:.7;transition:opacity 1.6s}
+[data-state=gift] #edges,[data-state=open] #edges{opacity:1}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
+
+#line{position:absolute;left:50%;bottom:max(8.5vh,64px);transform:translate(-50%,6px);width:min(86vw,30em);text-align:center;text-wrap:balance;font-size:1.42em;line-height:1.3;text-shadow:0 1px 2px #050b1c,0 0 14px #050b1c,0 0 34px #050b1c;opacity:0;transition:opacity .9s ease,transform 1.4s ease;pointer-events:none}
+#line.on{opacity:1;transform:translate(-50%,0)}
+[data-state=gift] #line{text-shadow:0 1px 3px #050b1c,0 0 10px #050b1c,0 0 22px #050b1c,0 0 44px #050b1c}
+#stage[data-state=bell] #line,#stage[data-state=hold] #line,#stage[data-state=gift] #line{bottom:auto;top:max(5.5vh,24px)}
+
+.tag{white-space:nowrap;padding:.42em 1.15em .5em;border-radius:2em;background:var(--velvet);color:#fff3dc;box-shadow:0 0 0 1.5px var(--lamp),0 8px 28px rgb(0 0 0/.5)}
+button:hover>.tag{background:#a8182a}
+.spot{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+.spot .tag{position:absolute;left:50%;top:100%;transform:translate(-50%,-.2em)}
+.halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgb(255 205 120/.26),rgb(255 190 100/.08) 62%,transparent);animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.25;transform:scale(.86)}}
+#hold{position:absolute;left:50%;bottom:max(9vh,60px);transform:translateX(-50%);border-radius:2em;overflow:hidden;font-size:1.12em;box-shadow:0 0 0 1.5px var(--lamp),0 0 calc(10px + 60px*var(--c,0)) rgb(255 190 90/calc(.15 + .75*var(--c,0))),0 8px 28px rgb(0 0 0/.5);background:var(--velvet)}
+#hold .tag{position:relative;display:block;background:none;box-shadow:none;padding:.62em 1.6em .72em;min-width:15em;text-align:center}
+#hold:hover .tag{background:none}
+.fill{position:absolute;inset:0;background:linear-gradient(90deg,#b8551c,#e79a35);transform-origin:left;transform:scaleX(var(--c,0))}
+#bell,#hold,#gift{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s,visibility 0s .7s}
+[data-state=bell] #bell,[data-state=hold] #hold,[data-state=gift] #gift{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .9s .25s}
+[data-busy] #bell,[data-busy] #gift,[data-busy] #hold{opacity:0!important;pointer-events:none!important;transition:opacity .25s!important}
+
+#card{position:absolute;right:3.6vw;top:max(8vh,24px);width:min(32vw,21em);text-align:center;opacity:0;transform:translateY(12px);transition:opacity 2s ease,transform 2s ease;pointer-events:none;text-shadow:0 1px 2px #050b1c,0 0 16px #050b1c,0 0 34px #050b1c}
+#card.on{opacity:1;transform:none}
+#card h1{font:400 clamp(38px,4.5vw,92px)/1.06 "Berkshire Swash",Georgia,serif;color:var(--lamp);text-wrap:balance;text-shadow:0 2px 3px #050b1c,0 0 44px rgb(255 180 80/.45)}
+#wish{margin-top:.7em;text-wrap:balance;font-size:1.08em}
+#to:empty,#from:empty{display:none}
+#to{margin-bottom:.35em}
+#from{margin-top:.8em;color:var(--lamp)}
+
+#controls{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:12px;font-size:max(16px,.82em);opacity:.85}
+#controls button{min-height:42px;padding:.35em 1.1em;border-radius:2em;background:rgb(8 16 38/.66);box-shadow:inset 0 0 0 1px rgb(255 212 138/.4)}
+#controls button:hover{background:rgb(20 32 66/.9)}
+#again{display:none}
+[data-state=end] #again{display:block}
+[data-state=bell] #controls{display:none}
+/* the mute button keeps to the corner while the story plays */
+#stage:not([data-state=end]) #controls{left:auto;right:18px}
+
+@media (max-aspect-ratio:1/1){#card{left:6vw;right:6vw;width:auto}#hold .tag{min-width:12em}}
+@media (max-height:520px){#card{top:12px;font-size:16px}#card h1{font-size:34px}#line{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.halo{animation:none}}
